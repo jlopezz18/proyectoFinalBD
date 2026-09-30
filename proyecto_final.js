@@ -1,5 +1,5 @@
 // importacion de modulos
-const { Sequelize, DataTypes} = require('sequelize');
+const {Sequelize, DataTypes} = require('sequelize');
 const {MongoClient} = require('mongodb');
 const readline = require ('readline');
 
@@ -12,10 +12,10 @@ const sequelize = new Sequelize('biblioteca', 'postgres', 'admin123', {
 });
 
 //config conexion mongodb
-const mongoUrl = 'mongodb://localhost:20170';
-const MongoClient = new MongoClient(mongoUrl, {
+const mongoUrl = 'mongodb://localhost:27017';
+const mongoClient = new MongoClient(mongoUrl, {
     connectTimeoutMS: 3000,
-    sercerSelectionTimeoutMS: 3000
+    serverSelectionTimeoutMS: 3000
 });
 
 let mongoDb;
@@ -35,7 +35,7 @@ function showMenu(){
     console.log('2. Salir');
     console.log('----------------------------------------------------');
 
-    rl.question(`Seleccione una opcion: `, async(Option)=>{
+    rl.question(`Seleccione una opcion: `, async(option)=>{
         switch (option.trim()) {
             case '1':
                 console.log('\n[INFO] Esta opción se activará en el siguiente paso cuando definamos los modelos.');
@@ -61,7 +61,7 @@ function showMenu(){
 rl.on('close', async()=>{
     try{
         await sequelize.close();
-        await MongoClient.close();
+        await mongoClient.close();
         console.log('conexion a postgresdb y mongodb cerradas.');
     } catch(err){
         console.error('error al cerrar la conexion', err.message);
