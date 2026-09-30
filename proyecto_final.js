@@ -13,7 +13,7 @@ const sequelize = new Sequelize('biblioteca', 'postgres', 'admin123', {
 
 //config conexion mongodb
 const mongoUrl = 'mongodb://localhost:20170';
-const MongoClient = new MongoClient(mongoUrl{
+const MongoClient = new MongoClient(mongoUrl, {
     connectTimeoutMS: 3000,
     sercerSelectionTimeoutMS: 3000
 });
