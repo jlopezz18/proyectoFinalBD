@@ -1,0 +1,52 @@
+iniciando sistema y conectando con base de datos
+conectado exitosamente a postgre
+conectado con mongodb
+SISTEMA DE GESTIÓN BIBLIOTECARIA
+====================================================
+1. Listar todos los libros
+2. Salir
+----------------------------------------------------
+Seleccione una opcion: 
+Consultando catalogo integrado
+
+ Resultado integrado
+[
+  {
+    "id": 2,
+    "titulo": "Libro1",
+    "isbn": "111-22-333-4444-5",
+    "fecha_publicacion": "1967-01-01T00:00:00.000Z",
+    "Autors": [
+      {
+        "id": 2,
+        "nombre": "Julio Profe",
+        "nacionalidad": "Argentina"
+      }
+    ],
+    "Categoria": [
+      {
+        "id": 3,
+        "nombre": "Novela1"
+      }
+    ],
+    "resenas": [
+      {
+        "_id": "6abe8e93cf7d90102e18db87",
+        "libro_id": 2,
+        "usuario": "Mateo Santos",
+        "calificacion": 5,
+        "comentario": "Excelente libro,muy bueno para aprender",
+        "fecha_reseña": "2026-10-01T16:47:15.393Z"
+      }
+    ]
+  }
+]
+SISTEMA DE GESTIÓN BIBLIOTECARIA
+====================================================
+1. Listar todos los libros
+2. Salir
+----------------------------------------------------
+Seleccione una opcion: 
+Cerrando la aplicación...
+conexion a postgresdb y mongodb cerradas.
+aplicaciones finalizadas con exito.

@@ -25,7 +25,6 @@ let mongoDb;
 const Autor = sequelize.define('Autor', {
     id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
     nombre: { type: DataTypes.STRING(100), allowNull: false },
-    apellido: { type: DataTypes.STRING(100) },
     nacionalidad: { type: DataTypes.STRING(50) }
 }, { tableName: 'autores', timestamps: false });
 
@@ -114,7 +113,7 @@ async function getLibrosConDetalles(){
             include: [
                 {
                     model: Autor,
-                    attributes: ['id','nombre', 'apellido', 'nacionalidad'],
+                    attributes: ['id','nombre','nacionalidad'],
                     through: {attributes: []}
                 },
                 {
